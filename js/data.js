@@ -4,7 +4,6 @@ window.UIFCE = {
 
   // Monitores tomados del repositorio MejoraTuPerfilUIFCE (nombre y LinkedIn).
   monitors: [
-    { id: "m07", name: "Cesar Steven Diaz Suarez", area: "Estrategias Tecnológicas", link: "https://www.linkedin.com/in/cesar-steven-diaz-suarez-744b82250/" },
     { id: "m09", name: "Yony Sebastian Chaparro Mesa", area: "Sin definir", link: "https://www.linkedin.com/in/yony-sebastian-chaparro-mesa-7a69b8215/" },
     { id: "m10", name: "Laura Angélica Cárdenas Cely", area: "Sin definir", link: "https://www.linkedin.com/in/ang%C3%A9lica-c%C3%A1rdenas-657a692b4/" },
     { id: "m11", name: "Juan David Delgado Moreno", area: "Sin definir", link: "https://www.linkedin.com/in/juan-david-delgado-moreno-701b20412/" },
