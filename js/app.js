@@ -58,7 +58,7 @@
     if (kind === "apoyo") {
       var sw = (findCat("apoyo", topic) || {}).sw; if (!sw) return out;
       var hooks = {
-        sabias: "¿Sabías que en la UIFCE damos apoyo académico en " + topic + "?",
+        sabias: "¿Sabías que en la UIFCE ofrecemos apoyo académico en " + topic + "?",
         hacks: topic + ": un truco en 30 segundos",
         tutorial: "Aprende lo básico de " + topic + " en 45 segundos",
         convocatoria: "¿Das clase en la FCE? Pide tu apoyo en " + topic,

@@ -1,17 +1,10 @@
 /* Datos base. Edita este archivo para cambiar monitores, líneas, formatos o ideas. */
 window.UIFCE = {
-  areas: ["Sin definir", "Coordinación", "Desarrollo de Software", "Estrategias Tecnológicas", "Apoyos Académicos", "Cursos Libres", "Virtualización", "Gestión del Conocimiento"],
+  areas: ["Sin definir", "Desarrollo de Software", "Estrategias Tecnológicas", "Apoyos Académicos", "Cursos Libres", "Virtualización", "Gestión del Conocimiento"],
 
   // Monitores tomados del repositorio MejoraTuPerfilUIFCE (nombre y LinkedIn).
   monitors: [
-    { id: "m01", name: "Lina Fernanda Sanabria Muñoz", area: "Coordinación", link: "https://www.linkedin.com/in/lina-fernanda-sanabria-munoz-97ab9b2a4" },
-    { id: "m02", name: "David Santiago Parra Herrera", area: "Coordinación", link: "https://www.linkedin.com/in/santiago-parra-herrera-08b277341/" },
-    { id: "m03", name: "Brayan Santiago Maldonado Aparicio", area: "Desarrollo de Software", link: "https://www.linkedin.com/in/brayan-maldonado-549336276" },
-    { id: "m04", name: "Sebastian Stiff Quiroga Rios", area: "Sin definir", link: "https://www.linkedin.com/in/sebastian-stiff-quiroga-rios-546aa5430/" },
-    { id: "m05", name: "Ángela Lucía Fierro Aponte", area: "Sin definir", link: "https://www.linkedin.com/in/angela-lucia-fierro-aponte-992548386" },
-    { id: "m06", name: "Diego Fernando López Abril", area: "Sin definir", link: "https://www.linkedin.com/in/diegoloabril/" },
     { id: "m07", name: "Cesar Steven Diaz Suarez", area: "Estrategias Tecnológicas", link: "https://www.linkedin.com/in/cesar-steven-diaz-suarez-744b82250/" },
-    { id: "m08", name: "Juan Esteban Laguna Beltrán", area: "Sin definir", link: "https://www.linkedin.com/in/juan-esteban-laguna-beltr%C3%A1n-312b4829a" },
     { id: "m09", name: "Yony Sebastian Chaparro Mesa", area: "Sin definir", link: "https://www.linkedin.com/in/yony-sebastian-chaparro-mesa-7a69b8215/" },
     { id: "m10", name: "Laura Angélica Cárdenas Cely", area: "Sin definir", link: "https://www.linkedin.com/in/ang%C3%A9lica-c%C3%A1rdenas-657a692b4/" },
     { id: "m11", name: "Juan David Delgado Moreno", area: "Sin definir", link: "https://www.linkedin.com/in/juan-david-delgado-moreno-701b20412/" },
@@ -20,14 +13,10 @@ window.UIFCE = {
     { id: "m14", name: "Jean Carlos Baquero Garcia", area: "Sin definir", link: "https://www.linkedin.com/in/jean-carlos-baquero-garcia-a048a33a8" },
     { id: "m15", name: "Diego Alejandro Garnica Mamanché", area: "Sin definir", link: "https://www.linkedin.com/in/alejandro-garnica-125a86309" },
     { id: "m16", name: "María Fernanda Celis Mora", area: "Sin definir", link: "https://www.linkedin.com/in/mar%C3%ADa-fernanda-celis-mora-673b44291/" },
-    { id: "m17", name: "Camilo Alejandro Lagos Malaver", area: "Sin definir", link: "https://www.linkedin.com/in/camilo-alejandro-lagos-malaver" },
     { id: "m18", name: "Diego Fernando Mellizo Pedraza", area: "Sin definir", link: "https://www.linkedin.com/in/diego-fernando-mellizo-pedraza-5083782b3" },
     { id: "m19", name: "Nicolas Daniel Ramirez Camargo", area: "Sin definir", link: "https://www.linkedin.com/in/nicol%C3%A1s-daniel-ram%C3%ADrez-camargo-353836432" },
     { id: "m20", name: "Jeferson David Anzola Grajales", area: "Sin definir", link: "https://www.linkedin.com/in/jeferson-david-anzola-grajales-b55aa4375" },
-    { id: "m21", name: "Angel David Ruiz Barbosa", area: "Sin definir", link: "https://www.linkedin.com/in/angel-ruiz-96314a192/" },
-    { id: "m22", name: "Deivid Farid Ardila Herrera", area: "Sin definir", link: "https://www.linkedin.com/in/faridardila/" },
     { id: "m23", name: "Joel Santiago Rodríguez Guzmán", area: "Sin definir", link: "https://www.linkedin.com/in/joel-santiago-rodriguez-guzman-2b9892432/" },
-    { id: "m24", name: "Keller Joseph Guzmán Ariza", area: "Sin definir", link: "https://www.linkedin.com/in/keller-guzm%C3%A1n-365526366" }
   ],
 
   links: {
@@ -47,7 +36,7 @@ window.UIFCE = {
 
   // Líneas de contenido: formatos cortos para TikTok / Reels / Shorts.
   types: [
-    { id: "sabias", name: "¿Sabías que damos…?", icon: "?",
+    { id: "sabias", name: "¿Sabías que ofrecemos…?", icon: "?",
       desc: "TikTok de 20–40 s que presenta un curso libre o apoyo académico y por qué importa en la FCE.",
       formats: ["TikTok / Reel vertical 9:16 (20–40 s)", "Carrusel (3–6 láminas)", "Foto + dato"] },
     { id: "hacks", name: "Hack express", icon: "⌘",
