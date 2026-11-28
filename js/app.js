@@ -291,7 +291,7 @@
     });
   }
 
-  function script(i) {
+  function script_(i) {
     var m = monitor(i.monitorId);
     return ["TÍTULO: " + i.title, "FORMATO: " + i.format + " · Monitor: " + (m ? m.name : "sin asignar"),
       "0–3 s · GANCHO: " + (i.hook || ""), "3–15 s · QUÉ ES: " + (i.notes || ""),
@@ -307,27 +307,46 @@
     else fallback();
   }
 
+  var BEATS = [["0–3 s", "Gancho", "hook"], ["3–15 s", "Qué es", "notes"], ["15–30 s", "Por qué importa en la FCE", "why"], ["30–40 s", "Llamado a la acción", "cta"]];
+  var activeStatus = "";
+
   function card(i) {
-    var m = monitor(i.monitorId), t = type(i.type);
+    var m = monitor(i.monitorId), t = type(i.type), sv = service(i.service);
     var late = i.due && i.due < today() && i.status !== "publicado";
+    var st = byId(D.statuses, i.status);
     var stSel = el("select", { "aria-label": "Estado de " + i.title, onchange: function (e) {
       if (!i.monitorId && e.target.value !== "idea") { toast("Asigna un monitor antes de avanzar"); e.target.value = i.status; return; }
       i.status = e.target.value; save(); render();
     } });
     D.statuses.forEach(function (s) { stSel.appendChild(opt(s.id, s.name)); });
     stSel.value = i.status;
-    return el("article", { class: "card" }, [
-      el("h4", { text: i.title }),
-      el("div", { class: "meta" }, [
+
+    var beats = el("div", { class: "beats" });
+    BEATS.forEach(function (b) {
+      if (!i[b[2]]) return;
+      beats.appendChild(el("div", { class: "beat" }, [
+        el("span", { class: "bt" }, [el("b", { text: b[0] }), document.createTextNode(" · " + b[1])]),
+        el("p", { text: i[b[2]] })
+      ]));
+    });
+    var script = el("details", { class: "script" }, [el("summary", { text: "Ver guion" }), beats]);
+
+    return el("article", { class: "gcard" }, [
+      el("header", { class: "g-head" }, [
         el("span", { class: "pill t-" + i.type, text: t.name }),
-        el("span", { text: i.topic }),
-        i.due ? el("span", { class: late ? "pill late" : "", text: (late ? "Vencida · " : "") + i.due }) : null
+        el("span", { class: "pill st-" + i.status, text: st ? st.name : i.status })
       ]),
-      i.hook ? el("p", { class: "hook", text: "“" + i.hook + "”" }) : null,
-      el("div", { class: "meta" }, [el("span", { class: "who" + (m ? "" : " none"), text: m ? shortName(m.name) : "Sin monitor" }), el("span", { text: "· " + i.format })]),
-      el("div", { class: "row" }, [
+      el("h4", { text: i.title }),
+      el("div", { class: "g-meta" }, [
+        el("span", { class: "who" + (m ? "" : " none"), text: m ? m.name : "Sin monitor" }),
+        el("span", { text: (sv ? sv.name : "") + " · " + i.topic }),
+        el("span", { text: i.format }),
+        i.due ? el("span", { class: late ? "pill late" : "", text: (late ? "Vencida · " : "Entrega ") + i.due }) : null
+      ]),
+      script,
+      el("footer", { class: "g-actions" }, [
         stSel,
-        el("button", { type: "button", class: "btn sm", text: "Copiar guion", onclick: function () { copy(script(i)); } }),
+        el("button", { type: "button", class: "btn sm", text: "Copiar guion", onclick: function () { copy(script_(i)); } }),
         el("button", { type: "button", class: "btn sm", text: "Editar", onclick: function () { editItem(i); } }),
         el("button", { type: "button", class: "btn sm ghost", text: "Borrar", onclick: function () {
           if (!confirm("¿Borrar “" + i.title + "”?")) return;
@@ -338,15 +357,17 @@
   }
 
   function renderBoard() {
-    var box = $("board"); box.textContent = "";
     var shown = state.items.filter(matches);
-    D.statuses.forEach(function (s) {
-      var col = shown.filter(function (i) { return i.status === s.id; });
-      var c = el("div", { class: "col" }, [el("h3", {}, [el("b", { text: s.name }), el("span", { text: String(col.length) })])]);
-      if (!col.length) c.appendChild(el("p", { class: "empty", text: "Nada aquí todavía." }));
-      col.forEach(function (i) { c.appendChild(card(i)); });
-      box.appendChild(c);
+    var chips = $("chips"); chips.textContent = "";
+    [{ id: "", name: "Todos" }].concat(D.statuses).forEach(function (s) {
+      var n = s.id ? shown.filter(function (i) { return i.status === s.id; }).length : shown.length;
+      chips.appendChild(el("button", { type: "button", class: "chip", "aria-pressed": String(activeStatus === s.id),
+        onclick: function () { activeStatus = s.id; renderBoard(); } }, [document.createTextNode(s.name + " "), el("span", { text: String(n) })]));
     });
+    var box = $("board"); box.textContent = "";
+    var list = shown.filter(function (i) { return !activeStatus || i.status === activeStatus; });
+    if (!list.length) box.appendChild(el("p", { class: "empty", text: "No hay piezas con estos filtros." }));
+    list.forEach(function (i) { box.appendChild(card(i)); });
   }
 
   function renderTeam() {
