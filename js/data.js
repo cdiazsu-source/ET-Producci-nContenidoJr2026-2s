@@ -4,7 +4,6 @@ window.UIFCE = {
 
   // Monitores tomados del repositorio MejoraTuPerfilUIFCE (nombre y LinkedIn).
   monitors: [
-    { id: "m09", name: "Yony Sebastian Chaparro Mesa", area: "Sin definir", link: "https://www.linkedin.com/in/yony-sebastian-chaparro-mesa-7a69b8215/" },
     { id: "m10", name: "Laura Angélica Cárdenas Cely", area: "Sin definir", link: "https://www.linkedin.com/in/ang%C3%A9lica-c%C3%A1rdenas-657a692b4/" },
     { id: "m11", name: "Juan David Delgado Moreno", area: "Sin definir", link: "https://www.linkedin.com/in/juan-david-delgado-moreno-701b20412/" },
     { id: "m12", name: "Paula Sofia Bocarejo Alberto", area: "Sin definir", link: "https://www.linkedin.com/in/paula-sofia-bocarejo-alberto" },
@@ -90,7 +89,7 @@ window.UIFCE = {
     { name: "Excel Macros", area: "Análisis de Datos y BI", level: "Avanzado", prereq: "Excel Intermedio Virtualizado", monitor: "m16" },
     { name: "Tableau y Looker Studio", area: "Análisis de Datos y BI", level: "Avanzado" },
     { name: "Introducción a la Lógica de Programación", area: "Programación y Ciencia de Datos", level: "Inicial" },
-    { name: "Introducción a la Programación en Python y R", area: "Programación y Ciencia de Datos", level: "Intermedio", prereq: "Ninguno", monitor: "m09",
+    { name: "Introducción a la Programación en Python y R", area: "Programación y Ciencia de Datos", level: "Intermedio", prereq: "Ninguno",
       desc: "Aprende a programar desde cero con los dos lenguajes más usados en economía y ciencia de datos. Automatiza cálculos y prepárate para la econometría y el análisis de datos." },
     { name: "R Estadístico", area: "Programación y Ciencia de Datos", level: "Intermedio" },
     { name: "Análisis de Datos en Python", area: "Programación y Ciencia de Datos", level: "Intermedio", prereq: "Introducción a la Programación ó a Lógica", monitor: "m20" },
