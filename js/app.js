@@ -11,8 +11,9 @@
       var s = JSON.parse(localStorage.getItem(KEY));
       if (s && Array.isArray(s.items)) { s.areas = s.areas || {}; return s; }
     } catch (e) {}
-    return { items: [], areas: {} };
+    return { items: seedItems(), areas: {} };
   }
+  function seedItems() { return (D.seed || []).map(function (x) { var o = Object.assign({}, x); o.id = uid(); return o; }); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function uid() { return "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
@@ -389,6 +390,14 @@
       rows.push([m ? m.name : "Sin asignar", m ? areaOf(m) : "", type(i.type).name, i.format, sv ? sv.name : i.service, i.topic, i.title, i.hook, i.why, i.cta, i.due, st ? st.name : i.status, i.notes]);
     });
     download("contenido-monitores-uifce.csv", "text/csv;charset=utf-8", "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n"));
+  });
+  $("btn-seed").addEventListener("click", function () {
+    var added = 0;
+    seedItems().forEach(function (x) {
+      var dup = state.items.some(function (i) { return i.monitorId === x.monitorId && i.topic === x.topic && i.service === x.service; });
+      if (!dup) { state.items.push(x); added++; }
+    });
+    save(); render(); toast(added ? "Cargadas " + added + " asignaciones sugeridas" : "Ya están todas cargadas");
   });
   $("btn-import").addEventListener("click", function () { $("file-import").click(); });
   $("file-import").addEventListener("change", function (e) {

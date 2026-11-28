@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guiones Monitores UIFCE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Montserrat:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .g{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:clamp(18px,3vw,32px);margin-bottom:18px;display:grid;gap:12px;break-inside:avoid;box-shadow:var(--shadow-sm)}
+  .g h2{font-size:1.3rem}
+  .g .who{font-family:var(--f-display);font-weight:800;color:var(--primary);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .beat{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding-top:10px;border-top:1px dashed var(--border)}
+  .beat b{font-family:var(--f-code);font-size:.8rem;color:var(--navy)}
+  .beat p{font-size:1.05rem;color:var(--navy)}
+  .full{background:var(--ink);color:var(--cyan);border-radius:16px;padding:16px 18px;font-family:var(--f-code);font-size:.88rem;line-height:1.7}
+  .full b{color:var(--yellow);font-family:var(--f-display)}
+  .bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:22px 14px}
+  .bar2 a,.bar2 button{color:var(--navy)}
+  @media (max-width:600px){.beat{grid-template-columns:1fr;gap:2px}}
+  @media print{
+    body{background:#fff!important;padding:0}
+    .bar2,.foot{display:none}
+    .g{box-shadow:none;border:1px solid #999;margin-bottom:12px}
+    .full{background:#fff;color:#000;border:1px solid #000}
+    .full b{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar2">
+    <a class="btn" href="index.html">← Volver al tablero</a>
+    <button class="btn primary" onclick="window.print()">Imprimir / guardar PDF</button>
+  </div>
+  <section class="hero" style="grid-template-columns:1fr;padding-top:0">
+    <div class="hero-copy" style="padding-bottom:24px">
+      <h1>Guiones para <em>memorizar</em></h1>
+      <p class="lead">Un tema por monitor. Cada guion dura entre 30 y 40 segundos: léelo en voz alta tres veces, grábalo mirando a la cámara y mantén el ritmo de cada bloque.</p>
+    </div>
+  </section>
+  <main style="padding-block:28px" id="list"></main>
+  <footer class="foot"><p>UIFCE · Unidad de Informática de la Facultad de Ciencias Económicas.</p></footer>
+</div>
+<script src="js/data.js"></script>
+<script>
+(function () {
+  var D = window.UIFCE, box = document.getElementById("list");
+  function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  var BEATS = [["0–3 s · Gancho", "hook"], ["3–15 s · Qué es", "notes"], ["15–30 s · Por qué importa", "why"], ["30–40 s · Llamado a la acción", "cta"]];
+  (D.seed || []).forEach(function (it) {
+    var m = D.monitors.filter(function (x) { return x.id === it.monitorId; })[0];
+    if (!m) return;
+    var card = el("article", "g");
+    card.appendChild(el("span", "who", m.name));
+    card.appendChild(el("h2", "", it.topic + " · " + (it.service === "apoyo" ? "Apoyo académico" : "Curso libre")));
+    var spoken = [];
+    BEATS.forEach(function (b) {
+      var row = el("div", "beat"); row.appendChild(el("b", "", b[0])); row.appendChild(el("p", "", it[b[1]]));
+      card.appendChild(row); spoken.push(it[b[1]]);
+    });
+    var full = el("div", "full"); full.appendChild(el("b", "", "Dilo de corrido: ")); full.appendChild(document.createTextNode(spoken.join(" ")));
+    card.appendChild(full);
+    box.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

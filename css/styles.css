@@ -179,3 +179,4 @@ input[type="date"]{color-scheme:dark}
 .taught{color:var(--primary)}
 .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:720px){.launches,.filters{grid-template-columns:1fr}}
+a.btn{text-decoration:none;display:inline-block}
