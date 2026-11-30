@@ -15,6 +15,7 @@ window.UIFCE = {
     { id: "m19", name: "Nicolas Daniel Ramirez Camargo", area: "Sin definir", link: "https://www.linkedin.com/in/nicol%C3%A1s-daniel-ram%C3%ADrez-camargo-353836432" },
     { id: "m20", name: "Jeferson David Anzola Grajales", area: "Sin definir", link: "https://www.linkedin.com/in/jeferson-david-anzola-grajales-b55aa4375" },
     { id: "m23", name: "Joel Santiago Rodríguez Guzmán", area: "Sin definir", link: "https://www.linkedin.com/in/joel-santiago-rodriguez-guzman-2b9892432/" },
+    { id: "m24", name: "Keller Joseph Guzmán Ariza", area: "Desarrollo de Software", link: "https://www.linkedin.com/in/keller-guzm%C3%A1n-365526366" },
   ],
 
   links: {
@@ -188,7 +189,7 @@ window.UIFCE = {
     "status": "guion"
   },
   {
-    "monitorId": "m15",
+    "monitorId": "m24",
     "service": "curso",
     "topic": "Introducción a la Programación en Python y R",
     "type": "sabias",
@@ -207,8 +208,8 @@ window.UIFCE = {
     "topic": "Siigo",
     "type": "sabias",
     "format": "TikTok / Reel vertical 9:16 (20–40 s)",
-    "title": "¿Sabías que en la UIFCE ofrecemos un curso libre de Siigo?",
-    "hook": "¿Sabías que en la UIFCE ofrecemos un curso libre de Siigo?",
+    "title": "Tu hoja de vida necesita Siigo antes de que te gradúes.",
+    "hook": "Tu hoja de vida necesita Siigo antes de que te gradúes. Y en la UIFCE ofrecemos un curso libre para que lo aprendas.",
     "notes": "Siigo es un software contable y ERP amigable: aprendes fundamentos de facturación, reporting financiero y flujos de trabajo.",
     "why": "Administración y contaduría se llevan a la práctica en software contable; practicarlo antes de graduarte te acerca al mundo laboral.",
     "cta": "Necesitas haber visto Contabilidad de Inversión y Financiación. Inscríbete en el formulario de cursos libres de la UIFCE.",
